@@ -3,7 +3,6 @@ bcbc [![PkgGoDev](https://pkg.go.dev/badge/github.com/hexindai/bcbc/bank)](https
 
 [![Github Workflows](https://github.com/hexindai/bcbc/workflows/bcbc/badge.svg)](https://github.com/hexindai/bcbc/actions?query=workflow%3Abcbc)
 [![GoVersion](https://img.shields.io/github/v/release/hexindai/bcbc)](https://github.com/hexindai/bcbc/releases/latest)
-[![GoReportCard](https://goreportcard.com/badge/github.com/hexindai/bcbc)](https://goreportcard.com/report/github.com/hexindai/bcbc)
 
 /**bcbc**/ : China UnionPay **B**ank **C**ard **B**IN **C**hecker
 
