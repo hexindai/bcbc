@@ -8,20 +8,19 @@ BEGIN {
     print "len should be longer than bin's length"; exit 1
   }
 
-  Service = "curl \
-  -s \
-  -S \
-  -G \
-  -d \"cardNo=" random_bank(bin, len) "&_input_charset=utf-8&cardBinCheck=true\" \
-  https://ccdcapi.alipay.com/validateAndCacheCardInfo.json"
+  srand()
+
+  cmd = "curl -s -S -G -d \"cardNo=" random_bank(bin, len)
+  cmd = cmd "&_input_charset=utf-8&cardBinCheck=true\" "
+  cmd = cmd "https://ccdcapi.alipay.com/validateAndCacheCardInfo.json"
 
   # random_bank(bin, len)
   result = ""
 
-  while ((Service |& getline) > 0) {
-      result = result $0
+  while ((cmd | getline line) > 0) {
+      result = result line
   }
-  close(Service)
+  close(cmd)
 
   # print response result
   if (debug) {
@@ -40,22 +39,29 @@ BEGIN {
 function random_bank(bin, len,    i, j) {
   j = len - length(bin)
   for (i=0; i<j; i++) {
-    srand(systime() + i)
     bin = bin int(rand() * 10)
   }
   return bin
 }
 
-function dumbParseJson(json, obj) {
+function dumbParseJson(json, obj,    s) {
+  obj["validated"] = 0
+  obj["cardType"] = ""
+  obj["bank"] = ""
 
-  match(json, /^{"cardType":"(.+)","bank":"([^,]+)".*"validated":([^,]+).+$/, obj)
-
-  if (obj[3] == "true") {
+  if (match(json, /"cardType":"[^"]*"/)) {
+    s = substr(json, RSTART, RLENGTH)
+    sub(/^"cardType":"/, "", s)
+    sub(/"$/, "", s)
+    obj["cardType"] = s
+  }
+  if (match(json, /"bank":"[^"]*"/)) {
+    s = substr(json, RSTART, RLENGTH)
+    sub(/^"bank":"/, "", s)
+    sub(/"$/, "", s)
+    obj["bank"] = s
+  }
+  if (match(json, /"validated":true/)) {
     obj["validated"] = 1
-    obj["cardType"] = obj[1]
-    obj["bank"] = obj[2]
-  } else {
-    obj["validated"] = 0
-    delete obj[3]
   }
 }

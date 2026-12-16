@@ -51,7 +51,7 @@ See [pkg.go.dev](https://pkg.go.dev/github.com/hexindai/bcbc/bank)
 
 ## Contribution
 
-* Add new BIN: `make add len=16 bin=621245` (need to install gawk)
+* Add new BIN: `make add len=16 bin=621245`
 * Build for generating source files: `make build`
 * Change version in file `cmd/bcbc.go`
 * Commit! (I will review and release it.)
