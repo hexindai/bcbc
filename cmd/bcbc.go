@@ -8,7 +8,7 @@ import (
 )
 
 // BCBCVERSION bcbc version
-const BCBCVERSION = "0.0.16"
+const BCBCVERSION = "0.0.17"
 
 var bcbc = &cobra.Command{
 	Use:   "bcbc",
