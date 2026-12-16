@@ -107,7 +107,7 @@ var BankNameMap = map[string]string{
 	"GLBANK": "桂林银行",
 	"GRCB":   "广州农商银行",
 	"GSBANK": "甘肃银行",
-	"GSRCU":  "甘肃省农村信用社",
+	"GSRCU":  "甘肃农商银行",
 	"GXHMVB": "长春高新惠民村镇银行",
 	"GXRCU":  "广西省农村信用社",
 	"GYCB":   "贵阳市商业银行",
